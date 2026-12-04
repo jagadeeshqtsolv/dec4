@@ -1,0 +1,255 @@
+{
+  "id": "cf9a9318-e0a8-4fd3-b633-da7ae4ea7126",
+  "testPlanId": "da68e287-c62d-486e-9ce6-2d025abf87a3",
+  "requirementId": "c29bbe56-00c9-4768-90fe-e69ac62e7b68",
+  "suiteName": "PS-001 — User Registration & Login — E2E",
+  "case": {
+    "id": "cf9a9318-e0a8-4fd3-b633-da7ae4ea7126",
+    "title": "Register new account, verify account dashboard, logout, then login with same credentials",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "s01",
+        "action": "openUrl",
+        "targetDescription": "Open LambdaTest Ecommerce Playground",
+        "value": "https://ecommerce-playground.lambdatest.io/"
+      },
+      {
+        "id": "s02",
+        "action": "waitForVisible",
+        "targetDescription": "Top navigation — My Account menu",
+        "locatorHint": "role=link[name='My account']"
+      },
+      {
+        "id": "s03",
+        "action": "tap",
+        "targetDescription": "Open My Account dropdown",
+        "locatorHint": "role=link[name='My account']"
+      },
+      {
+        "id": "s04",
+        "action": "tap",
+        "targetDescription": "Select Login from My Account dropdown",
+        "locatorHint": "a >> text=Login"
+      },
+      {
+        "id": "s05",
+        "action": "waitForVisible",
+        "targetDescription": "Account Login page heading",
+        "locatorHint": "h1,h2 >> text=Account Login"
+      },
+      {
+        "id": "s06",
+        "action": "assertContainsText",
+        "targetDescription": "Verify Account Login heading text",
+        "locatorHint": "h1,h2",
+        "assertion": "Account Login"
+      },
+      {
+        "id": "s07",
+        "action": "tap",
+        "targetDescription": "New Customer — Continue to Register Account",
+        "locatorHint": "#content a.btn-primary >> text=Continue"
+      },
+      {
+        "id": "s08",
+        "action": "waitForVisible",
+        "targetDescription": "Register Account page heading",
+        "locatorHint": "h1,h2 >> text=Register Account"
+      },
+      {
+        "id": "s09",
+        "action": "fill",
+        "targetDescription": "First Name",
+        "locatorHint": "input#input-firstname, input[name='firstname']",
+        "value": "John"
+      },
+      {
+        "id": "s10",
+        "action": "fill",
+        "targetDescription": "Last Name",
+        "locatorHint": "input#input-lastname, input[name='lastname']",
+        "value": "Doe"
+      },
+      {
+        "id": "s11",
+        "action": "fill",
+        "targetDescription": "E-Mail",
+        "locatorHint": "input#input-email, input[name='email']",
+        "value": "johndoe_test123123sfsf123@example.com"
+      },
+      {
+        "id": "s12",
+        "action": "fill",
+        "targetDescription": "Telephone",
+        "locatorHint": "input#input-telephone, input[name='telephone']",
+        "value": "9989876789"
+      },
+      {
+        "id": "s13",
+        "action": "fill",
+        "targetDescription": "Password",
+        "locatorHint": "input#input-password, input[name='password']",
+        "value": "Test@123"
+      },
+      {
+        "id": "s14",
+        "action": "fill",
+        "targetDescription": "Password Confirm",
+        "locatorHint": "input#input-confirm, input[name='confirm']",
+        "value": "Test@123"
+      },
+      {
+        "id": "s15",
+        "action": "check",
+        "targetDescription": "Agree to Privacy Policy",
+        "locatorHint": "input#input-agree, input[name='agree']"
+      },
+      {
+        "id": "s16",
+        "action": "tap",
+        "targetDescription": "Submit registration (Continue)",
+        "locatorHint": "input[type='submit'][value='Continue'], button[type='submit'] >> text=Continue"
+      },
+      {
+        "id": "s17",
+        "action": "waitForVisible",
+        "targetDescription": "Success page — Account created heading",
+        "locatorHint": "#content h1,h2 >> text=Your Account Has Been Created!"
+      },
+      {
+        "id": "s18",
+        "action": "assertContainsText",
+        "targetDescription": "Verify success message heading",
+        "locatorHint": "#content h1,h2",
+        "assertion": "Your Account Has Been Created!"
+      },
+      {
+        "id": "s19",
+        "action": "tap",
+        "targetDescription": "Continue to My Account dashboard",
+        "locatorHint": "#content a.btn-primary >> text=Continue"
+      },
+      {
+        "id": "s20",
+        "action": "waitForVisible",
+        "targetDescription": "My Account page heading",
+        "locatorHint": "h1,h2 >> text=My Account"
+      },
+      {
+        "id": "s21",
+        "action": "assertVisible",
+        "targetDescription": "Dashboard option — Edit your account information",
+        "locatorHint": "a >> text=Edit your account information"
+      },
+      {
+        "id": "s22",
+        "action": "assertVisible",
+        "targetDescription": "Dashboard option — Change your password",
+        "locatorHint": "a >> text=Change your password"
+      },
+      {
+        "id": "s23",
+        "action": "tap",
+        "targetDescription": "Open My Account dropdown to logout",
+        "locatorHint": "role=link[name='My account']"
+      },
+      {
+        "id": "s24",
+        "action": "tap",
+        "targetDescription": "Logout from dropdown",
+        "locatorHint": "a >> text=Logout"
+      },
+      {
+        "id": "s25",
+        "action": "waitForVisible",
+        "targetDescription": "Account Logout page heading",
+        "locatorHint": "h1,h2 >> text=Account Logout"
+      },
+      {
+        "id": "s26",
+        "action": "assertContainsText",
+        "targetDescription": "Verify logout confirmation message",
+        "locatorHint": "#content p",
+        "assertion": "You have been logged off your account"
+      },
+      {
+        "id": "s27",
+        "action": "tap",
+        "targetDescription": "Continue to return to homepage",
+        "locatorHint": "#content a.btn-primary >> text=Continue"
+      },
+      {
+        "id": "s28",
+        "action": "waitForVisible",
+        "targetDescription": "Homepage — My Account menu visible",
+        "locatorHint": "role=link[name='My account']"
+      },
+      {
+        "id": "s29",
+        "action": "tap",
+        "targetDescription": "Open My Account dropdown",
+        "locatorHint": "role=link[name='My account']"
+      },
+      {
+        "id": "s30",
+        "action": "tap",
+        "targetDescription": "Select Login from My Account dropdown",
+        "locatorHint": "a >> text=Login"
+      },
+      {
+        "id": "s31",
+        "action": "waitForVisible",
+        "targetDescription": "Account Login page heading",
+        "locatorHint": "h1,h2 >> text=Account Login"
+      },
+      {
+        "id": "s32",
+        "action": "fill",
+        "targetDescription": "Login email",
+        "locatorHint": "input#input-email, input[name='email']",
+        "value": "johndoe_test123123sfsf123@example.com"
+      },
+      {
+        "id": "s33",
+        "action": "fill",
+        "targetDescription": "Login password",
+        "locatorHint": "input#input-password, input[name='password']",
+        "value": "Test@123"
+      },
+      {
+        "id": "s34",
+        "action": "tap",
+        "targetDescription": "Submit login",
+        "locatorHint": "input[type='submit'][value='Login'], button >> text=Login"
+      },
+      {
+        "id": "s35",
+        "action": "waitForVisible",
+        "targetDescription": "My Account page after successful login",
+        "locatorHint": "h1,h2 >> text=My Account"
+      },
+      {
+        "id": "s36",
+        "action": "assertContainsText",
+        "targetDescription": "Verify redirected to My Account",
+        "locatorHint": "h1,h2",
+        "assertion": "My Account"
+      },
+      {
+        "id": "s37",
+        "action": "assertVisible",
+        "targetDescription": "Dashboard option — Modify your address book entries",
+        "locatorHint": "a >> text=Modify your address book entries"
+      }
+    ],
+    "tags": [
+      "@e2e",
+      "@regression"
+    ]
+  }
+}
