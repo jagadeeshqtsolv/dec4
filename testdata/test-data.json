@@ -8,5 +8,95 @@
     "passwordConfirm": "Test@123",
     "loginEmail": "johndoe_test123123sfsf123@example.com",
     "loginPassword": "Test@123"
+  },
+  "registerWithValidInputsButWithoutAcceptingPrivacyPolicyShowsWarningOnly": {
+    "enterFirstName": "John",
+    "enterLastName": "Doe",
+    "enterEmail": "privacy.miss@example.com",
+    "enterTelephone": "9989876789",
+    "enterPassword": "Test@123",
+    "enterConfirmPassword": "Test@123"
+  },
+  "registerWithAlreadyRegisteredEmailShowsDuplicateEmailWarning": {
+    "enterFirstName": "John",
+    "enterLastName": "Doe",
+    "enterExistingEmail": "already_reg@example.com",
+    "enterTelephone": "9989876789",
+    "enterPassword": "Test@123",
+    "enterConfirmPassword": "Test@123"
+  },
+  "registerWithInvalidEmailFormatShowsEmailValidationError": {
+    "enterFirstName": "John",
+    "enterLastName": "Doe",
+    "enterInvalidEmail": "invalid-email",
+    "enterTelephone": "9989876789",
+    "enterPassword": "Test@123",
+    "enterConfirmPassword": "Test@123"
+  },
+  "registerWithPasswordAndConfirmMismatchShowsMismatchError": {
+    "enterFirstName": "John",
+    "enterLastName": "Doe",
+    "enterEmail": "pw.mismatch@example.com",
+    "enterTelephone": "9989876789",
+    "enterPassword": "Test@123",
+    "enterNonMatchingConfirmPassword": "Mismatch@123"
+  },
+  "registerWithTooShortPasswordShowsLengthError": {
+    "enterFirstName": "John",
+    "enterLastName": "Doe",
+    "enterEmail": "shortpw@example.com",
+    "enterTelephone": "9989876789",
+    "enterShortPassword": "abc",
+    "enterMatchingShortConfirmPassword": "abc"
+  },
+  "registerWithFirstNameAndLastNameExceedingMaxLengthShowsRespectiveErrors": {
+    "enterOverlyLongFirstName": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "enterOverlyLongLastName": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "enterEmail": "longname@example.com",
+    "enterTelephone": "9989876789",
+    "enterPassword": "Test@123",
+    "enterConfirmPassword": "Test@123"
+  },
+  "registerWithTelephoneTooShortShowsTelephoneLengthError": {
+    "enterFirstName": "John",
+    "enterLastName": "Doe",
+    "enterEmail": "shorttel@example.com",
+    "enterTooShortTelephone": "12",
+    "enterPassword": "Test@123",
+    "enterConfirmPassword": "Test@123"
+  },
+  "registerWithTelephoneEmptyOthersValidShowsTelephoneRequiredLengthError": {
+    "enterFirstName": "John",
+    "enterLastName": "Doe",
+    "enterEmail": "telblank@example.com",
+    "enterPassword": "Test@123",
+    "enterConfirmPassword": "Test@123"
+  },
+  "registerWithEmailLongerThan96CharactersShowsEmailLengthError": {
+    "enterFirstName": "John",
+    "enterLastName": "Doe",
+    "enterOverlyLongEmail96Chars": "verylonglocalpart_exceeding_ninety_six_characters_abcdefghij1234567890@example-domain-very-long-123456789.com",
+    "enterTelephone": "9989876789",
+    "enterPassword": "Test@123",
+    "enterConfirmPassword": "Test@123"
+  },
+  "loginWithIncorrectPasswordShowsInvalidCredentialsWarning": {
+    "enterValidEmail": "valid_user@example.com",
+    "enterIncorrectPassword": "WrongPass123!"
+  },
+  "loginWithUnregisteredEmailShowsInvalidCredentialsWarning": {
+    "enterUnregisteredEmail": "notregistered_12345@example.com",
+    "enterAnyPassword": "SomePass123!"
+  },
+  "loginAttemptWithSqlInjectionLikeInputShowsInvalidCredentialsWarning": {
+    "enterSqliLikeEmail": "test' OR '1'='1@example.com",
+    "enterSqliLikePassword": "' OR '1'='1"
+  },
+  "registerWithConfirmPasswordEmptyShowsMismatchError": {
+    "enterFirstName": "John",
+    "enterLastName": "Doe",
+    "enterEmail": "confirm.empty@example.com",
+    "enterTelephone": "9989876789",
+    "enterPassword": "Test@123"
   }
 }

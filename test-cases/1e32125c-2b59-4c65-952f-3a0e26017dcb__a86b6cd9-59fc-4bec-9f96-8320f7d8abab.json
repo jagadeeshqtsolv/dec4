@@ -1,0 +1,70 @@
+{
+  "id": "a86b6cd9-59fc-4bec-9f96-8320f7d8abab",
+  "testPlanId": "1e32125c-2b59-4c65-952f-3a0e26017dcb",
+  "requirementId": "c29bbe56-00c9-4768-90fe-e69ac62e7b68",
+  "suiteName": "Authentication - Registration & Login - Negative",
+  "case": {
+    "id": "a86b6cd9-59fc-4bec-9f96-8320f7d8abab",
+    "title": "Login with empty email and password shows invalid credentials warning",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "open-home-emptylogin",
+        "action": "openUrl",
+        "targetDescription": "Open homepage",
+        "value": "https://ecommerce-playground.lambdatest.io/"
+      },
+      {
+        "id": "myacct-emptylogin",
+        "action": "tap",
+        "targetDescription": "Open My Account menu",
+        "locatorHint": "a[title='My account']"
+      },
+      {
+        "id": "login-emptylogin",
+        "action": "tap",
+        "targetDescription": "Go to Login page",
+        "locatorHint": "a[href*='route=account/login']"
+      },
+      {
+        "id": "clear-email-el",
+        "action": "fill",
+        "targetDescription": "Clear Email field",
+        "locatorHint": "#input-email"
+      },
+      {
+        "id": "clear-pass-el",
+        "action": "fill",
+        "targetDescription": "Clear Password field",
+        "locatorHint": "#input-password"
+      },
+      {
+        "id": "submit-emptylogin",
+        "action": "tap",
+        "targetDescription": "Click Login with empty fields",
+        "locatorHint": "input[value='Login']"
+      },
+      {
+        "id": "wait-alert-emptylogin",
+        "action": "waitForVisible",
+        "targetDescription": "Wait for credentials warning",
+        "locatorHint": ".alert-danger"
+      },
+      {
+        "id": "assert-emptylogin-warn",
+        "action": "assertContainsText",
+        "targetDescription": "Assert invalid credentials warning",
+        "locatorHint": ".alert-danger",
+        "assertion": "Warning: No match for E-Mail Address and/or Password."
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

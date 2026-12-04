@@ -1,0 +1,42 @@
+{
+  "id": "5e5fb3c9-e388-48ee-95f7-c9961263a33d",
+  "testPlanId": "1e32125c-2b59-4c65-952f-3a0e26017dcb",
+  "requirementId": "c29bbe56-00c9-4768-90fe-e69ac62e7b68",
+  "suiteName": "Authentication - Registration & Login - Negative",
+  "case": {
+    "id": "5e5fb3c9-e388-48ee-95f7-c9961263a33d",
+    "title": "Directly accessing My Account page when not logged in redirects to Login",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [
+      "User is logged out / no active session."
+    ],
+    "steps": [
+      {
+        "id": "open-account-direct",
+        "action": "openUrl",
+        "targetDescription": "Open My Account page directly",
+        "value": "https://ecommerce-playground.lambdatest.io/index.php?route=account/account"
+      },
+      {
+        "id": "wait-login-heading",
+        "action": "waitForVisible",
+        "targetDescription": "Wait for login page content",
+        "locatorHint": "#content"
+      },
+      {
+        "id": "assert-login-page",
+        "action": "assertContainsText",
+        "targetDescription": "Assert Returning Customer section present",
+        "locatorHint": "h2",
+        "assertion": "Returning Customer"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

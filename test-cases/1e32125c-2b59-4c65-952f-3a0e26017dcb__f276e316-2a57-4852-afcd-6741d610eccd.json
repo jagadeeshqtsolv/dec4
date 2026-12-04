@@ -1,0 +1,42 @@
+{
+  "id": "f276e316-2a57-4852-afcd-6741d610eccd",
+  "testPlanId": "1e32125c-2b59-4c65-952f-3a0e26017dcb",
+  "requirementId": "c29bbe56-00c9-4768-90fe-e69ac62e7b68",
+  "suiteName": "Authentication - Registration & Login - Negative",
+  "case": {
+    "id": "f276e316-2a57-4852-afcd-6741d610eccd",
+    "title": "Directly accessing Order History when not logged in redirects to Login",
+    "priority": "P2",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [
+      "User is logged out / no active session."
+    ],
+    "steps": [
+      {
+        "id": "open-order-direct",
+        "action": "openUrl",
+        "targetDescription": "Open Order History page directly",
+        "value": "https://ecommerce-playground.lambdatest.io/index.php?route=account/order"
+      },
+      {
+        "id": "wait-login-heading-order",
+        "action": "waitForVisible",
+        "targetDescription": "Wait for login page content",
+        "locatorHint": "#content"
+      },
+      {
+        "id": "assert-login-page-order",
+        "action": "assertContainsText",
+        "targetDescription": "Assert Returning Customer section present",
+        "locatorHint": "h2",
+        "assertion": "Returning Customer"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

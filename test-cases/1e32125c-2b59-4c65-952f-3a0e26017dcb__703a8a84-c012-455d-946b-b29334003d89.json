@@ -1,0 +1,72 @@
+{
+  "id": "703a8a84-c012-455d-946b-b29334003d89",
+  "testPlanId": "1e32125c-2b59-4c65-952f-3a0e26017dcb",
+  "requirementId": "c29bbe56-00c9-4768-90fe-e69ac62e7b68",
+  "suiteName": "Authentication - Registration & Login - Negative",
+  "case": {
+    "id": "703a8a84-c012-455d-946b-b29334003d89",
+    "title": "Login with unregistered email shows invalid credentials warning",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "open-home-unreg",
+        "action": "openUrl",
+        "targetDescription": "Open homepage",
+        "value": "https://ecommerce-playground.lambdatest.io/"
+      },
+      {
+        "id": "myacct-unreg",
+        "action": "tap",
+        "targetDescription": "Open My Account menu",
+        "locatorHint": "a[title='My account']"
+      },
+      {
+        "id": "login-unreg",
+        "action": "tap",
+        "targetDescription": "Go to Login page",
+        "locatorHint": "a[href*='route=account/login']"
+      },
+      {
+        "id": "fill-email-unreg",
+        "action": "fill",
+        "targetDescription": "Enter unregistered email",
+        "locatorHint": "#input-email",
+        "value": "notregistered_12345@example.com"
+      },
+      {
+        "id": "fill-pass-unreg",
+        "action": "fill",
+        "targetDescription": "Enter any password",
+        "locatorHint": "#input-password",
+        "value": "SomePass123!"
+      },
+      {
+        "id": "submit-unreg",
+        "action": "tap",
+        "targetDescription": "Click Login",
+        "locatorHint": "input[value='Login']"
+      },
+      {
+        "id": "wait-alert-unreg",
+        "action": "waitForVisible",
+        "targetDescription": "Wait for credentials warning",
+        "locatorHint": ".alert-danger"
+      },
+      {
+        "id": "assert-unreg-warn",
+        "action": "assertContainsText",
+        "targetDescription": "Assert invalid credentials warning",
+        "locatorHint": ".alert-danger",
+        "assertion": "Warning: No match for E-Mail Address and/or Password."
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

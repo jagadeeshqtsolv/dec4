@@ -1,0 +1,100 @@
+{
+  "id": "04e5c27d-a2b2-4d72-82b8-4d9c32cde891",
+  "testPlanId": "1e32125c-2b59-4c65-952f-3a0e26017dcb",
+  "requirementId": "c29bbe56-00c9-4768-90fe-e69ac62e7b68",
+  "suiteName": "Authentication - Registration & Login - Negative",
+  "case": {
+    "id": "04e5c27d-a2b2-4d72-82b8-4d9c32cde891",
+    "title": "Register with valid inputs but without accepting Privacy Policy shows warning only",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "open-home-pp",
+        "action": "openUrl",
+        "targetDescription": "Open homepage",
+        "value": "https://ecommerce-playground.lambdatest.io/"
+      },
+      {
+        "id": "myacct-pp",
+        "action": "tap",
+        "targetDescription": "Open My Account menu",
+        "locatorHint": "a[title='My account']"
+      },
+      {
+        "id": "reg-pp",
+        "action": "tap",
+        "targetDescription": "Go to Register page",
+        "locatorHint": "a[href*='route=account/register']"
+      },
+      {
+        "id": "fill-firstname",
+        "action": "fill",
+        "targetDescription": "Enter First Name",
+        "locatorHint": "#input-firstname",
+        "value": "John"
+      },
+      {
+        "id": "fill-lastname",
+        "action": "fill",
+        "targetDescription": "Enter Last Name",
+        "locatorHint": "#input-lastname",
+        "value": "Doe"
+      },
+      {
+        "id": "fill-email",
+        "action": "fill",
+        "targetDescription": "Enter Email",
+        "locatorHint": "#input-email",
+        "value": "privacy.miss@example.com"
+      },
+      {
+        "id": "fill-telephone",
+        "action": "fill",
+        "targetDescription": "Enter Telephone",
+        "locatorHint": "#input-telephone",
+        "value": "9989876789"
+      },
+      {
+        "id": "fill-password",
+        "action": "fill",
+        "targetDescription": "Enter Password",
+        "locatorHint": "#input-password",
+        "value": "Test@123"
+      },
+      {
+        "id": "fill-confirm",
+        "action": "fill",
+        "targetDescription": "Enter Confirm Password",
+        "locatorHint": "#input-confirm",
+        "value": "Test@123"
+      },
+      {
+        "id": "continue-pp",
+        "action": "tap",
+        "targetDescription": "Click Continue without checking Privacy Policy",
+        "locatorHint": "input[value='Continue']"
+      },
+      {
+        "id": "wait-alert-pp",
+        "action": "waitForVisible",
+        "targetDescription": "Wait for alert",
+        "locatorHint": ".alert-danger"
+      },
+      {
+        "id": "assert-pp-warning",
+        "action": "assertContainsText",
+        "targetDescription": "Assert privacy policy warning displayed",
+        "locatorHint": ".alert-danger",
+        "assertion": "Warning: You must agree to the Privacy Policy!"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

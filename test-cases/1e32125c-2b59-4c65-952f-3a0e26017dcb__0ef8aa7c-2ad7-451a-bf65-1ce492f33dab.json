@@ -1,0 +1,74 @@
+{
+  "id": "0ef8aa7c-2ad7-451a-bf65-1ce492f33dab",
+  "testPlanId": "1e32125c-2b59-4c65-952f-3a0e26017dcb",
+  "requirementId": "c29bbe56-00c9-4768-90fe-e69ac62e7b68",
+  "suiteName": "Authentication - Registration & Login - Negative",
+  "case": {
+    "id": "0ef8aa7c-2ad7-451a-bf65-1ce492f33dab",
+    "title": "Login with incorrect password shows invalid credentials warning",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [
+      "Valid account exists: email valid_user@example.com, password Test@123"
+    ],
+    "steps": [
+      {
+        "id": "open-home-badpw",
+        "action": "openUrl",
+        "targetDescription": "Open homepage",
+        "value": "https://ecommerce-playground.lambdatest.io/"
+      },
+      {
+        "id": "myacct-badpw",
+        "action": "tap",
+        "targetDescription": "Open My Account menu",
+        "locatorHint": "a[title='My account']"
+      },
+      {
+        "id": "login-badpw",
+        "action": "tap",
+        "targetDescription": "Go to Login page",
+        "locatorHint": "a[href*='route=account/login']"
+      },
+      {
+        "id": "fill-email-badpw",
+        "action": "fill",
+        "targetDescription": "Enter valid email",
+        "locatorHint": "#input-email",
+        "value": "valid_user@example.com"
+      },
+      {
+        "id": "fill-pass-badpw",
+        "action": "fill",
+        "targetDescription": "Enter incorrect password",
+        "locatorHint": "#input-password",
+        "value": "WrongPass123!"
+      },
+      {
+        "id": "submit-badpw",
+        "action": "tap",
+        "targetDescription": "Click Login",
+        "locatorHint": "input[value='Login']"
+      },
+      {
+        "id": "wait-alert-badpw",
+        "action": "waitForVisible",
+        "targetDescription": "Wait for credentials warning",
+        "locatorHint": ".alert-danger"
+      },
+      {
+        "id": "assert-invalid-cred",
+        "action": "assertContainsText",
+        "targetDescription": "Assert invalid credentials warning",
+        "locatorHint": ".alert-danger",
+        "assertion": "Warning: No match for E-Mail Address and/or Password."
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

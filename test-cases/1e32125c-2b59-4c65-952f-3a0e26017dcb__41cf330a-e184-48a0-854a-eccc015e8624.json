@@ -1,0 +1,100 @@
+{
+  "id": "41cf330a-e184-48a0-854a-eccc015e8624",
+  "testPlanId": "1e32125c-2b59-4c65-952f-3a0e26017dcb",
+  "requirementId": "c29bbe56-00c9-4768-90fe-e69ac62e7b68",
+  "suiteName": "Authentication - Registration & Login - Negative",
+  "case": {
+    "id": "41cf330a-e184-48a0-854a-eccc015e8624",
+    "title": "Register with invalid email format shows email validation error",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "open-home-bademail",
+        "action": "openUrl",
+        "targetDescription": "Open homepage",
+        "value": "https://ecommerce-playground.lambdatest.io/"
+      },
+      {
+        "id": "myacct-bademail",
+        "action": "tap",
+        "targetDescription": "Open My Account menu",
+        "locatorHint": "a[title='My account']"
+      },
+      {
+        "id": "reg-bademail",
+        "action": "tap",
+        "targetDescription": "Go to Register page",
+        "locatorHint": "a[href*='route=account/register']"
+      },
+      {
+        "id": "fill-fn-be",
+        "action": "fill",
+        "targetDescription": "Enter First Name",
+        "locatorHint": "#input-firstname",
+        "value": "John"
+      },
+      {
+        "id": "fill-ln-be",
+        "action": "fill",
+        "targetDescription": "Enter Last Name",
+        "locatorHint": "#input-lastname",
+        "value": "Doe"
+      },
+      {
+        "id": "fill-email-be",
+        "action": "fill",
+        "targetDescription": "Enter invalid Email",
+        "locatorHint": "#input-email",
+        "value": "invalid-email"
+      },
+      {
+        "id": "fill-tel-be",
+        "action": "fill",
+        "targetDescription": "Enter Telephone",
+        "locatorHint": "#input-telephone",
+        "value": "9989876789"
+      },
+      {
+        "id": "fill-pass-be",
+        "action": "fill",
+        "targetDescription": "Enter Password",
+        "locatorHint": "#input-password",
+        "value": "Test@123"
+      },
+      {
+        "id": "fill-conf-be",
+        "action": "fill",
+        "targetDescription": "Enter Confirm Password",
+        "locatorHint": "#input-confirm",
+        "value": "Test@123"
+      },
+      {
+        "id": "agree-be",
+        "action": "check",
+        "targetDescription": "Check Privacy Policy",
+        "locatorHint": "input[name='agree']"
+      },
+      {
+        "id": "submit-be",
+        "action": "tap",
+        "targetDescription": "Click Continue",
+        "locatorHint": "input[value='Continue']"
+      },
+      {
+        "id": "assert-email-error-be",
+        "action": "assertContainsText",
+        "targetDescription": "Assert email format error",
+        "locatorHint": "div.text-danger",
+        "assertion": "E-Mail Address does not appear to be valid!"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "1768df01-3445-48ea-9861-d61f1ed6655e",
+  "testPlanId": "1e32125c-2b59-4c65-952f-3a0e26017dcb",
+  "requirementId": "c29bbe56-00c9-4768-90fe-e69ac62e7b68",
+  "suiteName": "Authentication - Registration & Login - Negative",
+  "case": {
+    "id": "1768df01-3445-48ea-9861-d61f1ed6655e",
+    "title": "Login attempt with SQL injection-like input shows invalid credentials warning",
+    "priority": "P2",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "open-home-sqli",
+        "action": "openUrl",
+        "targetDescription": "Open homepage",
+        "value": "https://ecommerce-playground.lambdatest.io/"
+      },
+      {
+        "id": "myacct-sqli",
+        "action": "tap",
+        "targetDescription": "Open My Account menu",
+        "locatorHint": "a[title='My account']"
+      },
+      {
+        "id": "login-sqli",
+        "action": "tap",
+        "targetDescription": "Go to Login page",
+        "locatorHint": "a[href*='route=account/login']"
+      },
+      {
+        "id": "fill-email-sqli",
+        "action": "fill",
+        "targetDescription": "Enter SQLi-like email",
+        "locatorHint": "#input-email",
+        "value": "test' OR '1'='1@example.com"
+      },
+      {
+        "id": "fill-pass-sqli",
+        "action": "fill",
+        "targetDescription": "Enter SQLi-like password",
+        "locatorHint": "#input-password",
+        "value": "' OR '1'='1"
+      },
+      {
+        "id": "submit-sqli",
+        "action": "tap",
+        "targetDescription": "Click Login",
+        "locatorHint": "input[value='Login']"
+      },
+      {
+        "id": "wait-alert-sqli",
+        "action": "waitForVisible",
+        "targetDescription": "Wait for credentials warning",
+        "locatorHint": ".alert-danger"
+      },
+      {
+        "id": "assert-sqli-warn",
+        "action": "assertContainsText",
+        "targetDescription": "Assert invalid credentials warning",
+        "locatorHint": ".alert-danger",
+        "assertion": "Warning: No match for E-Mail Address and/or Password."
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

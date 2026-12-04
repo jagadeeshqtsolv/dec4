@@ -1,0 +1,1388 @@
+{
+  "id": "1e32125c-2b59-4c65-952f-3a0e26017dcb",
+  "requirementId": "c29bbe56-00c9-4768-90fe-e69ac62e7b68",
+  "model": "gpt-5",
+  "createdAt": "2026-12-04T22:14:59.423Z",
+  "plan": {
+    "version": 1,
+    "suiteName": "Authentication - Registration & Login - Negative",
+    "cases": [
+      {
+        "id": "af7bd16a-e740-47fa-9777-db77a75de4bf",
+        "title": "Register with all fields empty and Privacy Policy unchecked shows field errors and privacy warning",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "open-home",
+            "action": "openUrl",
+            "targetDescription": "Open homepage",
+            "value": "https://ecommerce-playground.lambdatest.io/"
+          },
+          {
+            "id": "open-my-account",
+            "action": "tap",
+            "targetDescription": "Open My Account menu",
+            "locatorHint": "a[title='My account']"
+          },
+          {
+            "id": "goto-register",
+            "action": "tap",
+            "targetDescription": "Go to Register page",
+            "locatorHint": "a[href*='route=account/register']"
+          },
+          {
+            "id": "submit-empty",
+            "action": "tap",
+            "targetDescription": "Click Continue with all fields empty",
+            "locatorHint": "input[value='Continue']"
+          },
+          {
+            "id": "wait-alert",
+            "action": "waitForVisible",
+            "targetDescription": "Wait for alert",
+            "locatorHint": ".alert-danger"
+          },
+          {
+            "id": "assert-privacy-warning",
+            "action": "assertContainsText",
+            "targetDescription": "Assert privacy policy warning",
+            "locatorHint": ".alert-danger",
+            "assertion": "Warning: You must agree to the Privacy Policy!"
+          },
+          {
+            "id": "assert-fn-error",
+            "action": "assertContainsText",
+            "targetDescription": "Assert First Name required/length error",
+            "locatorHint": "div.text-danger",
+            "assertion": "First Name must be between 1 and 32 characters!"
+          },
+          {
+            "id": "assert-ln-error",
+            "action": "assertContainsText",
+            "targetDescription": "Assert Last Name required/length error",
+            "locatorHint": "div.text-danger",
+            "assertion": "Last Name must be between 1 and 32 characters!"
+          },
+          {
+            "id": "assert-email-error",
+            "action": "assertContainsText",
+            "targetDescription": "Assert Email required/format error",
+            "locatorHint": "div.text-danger",
+            "assertion": "E-Mail Address does not appear to be valid!"
+          },
+          {
+            "id": "assert-telephone-error",
+            "action": "assertContainsText",
+            "targetDescription": "Assert Telephone required/length error",
+            "locatorHint": "div.text-danger",
+            "assertion": "Telephone must be between 3 and 32 characters!"
+          },
+          {
+            "id": "assert-password-error",
+            "action": "assertContainsText",
+            "targetDescription": "Assert Password required/length error",
+            "locatorHint": "div.text-danger",
+            "assertion": "Password must be between 4 and 20 characters!"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "04e5c27d-a2b2-4d72-82b8-4d9c32cde891",
+        "title": "Register with valid inputs but without accepting Privacy Policy shows warning only",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "open-home-pp",
+            "action": "openUrl",
+            "targetDescription": "Open homepage",
+            "value": "https://ecommerce-playground.lambdatest.io/"
+          },
+          {
+            "id": "myacct-pp",
+            "action": "tap",
+            "targetDescription": "Open My Account menu",
+            "locatorHint": "a[title='My account']"
+          },
+          {
+            "id": "reg-pp",
+            "action": "tap",
+            "targetDescription": "Go to Register page",
+            "locatorHint": "a[href*='route=account/register']"
+          },
+          {
+            "id": "fill-firstname",
+            "action": "fill",
+            "targetDescription": "Enter First Name",
+            "locatorHint": "#input-firstname",
+            "value": "John"
+          },
+          {
+            "id": "fill-lastname",
+            "action": "fill",
+            "targetDescription": "Enter Last Name",
+            "locatorHint": "#input-lastname",
+            "value": "Doe"
+          },
+          {
+            "id": "fill-email",
+            "action": "fill",
+            "targetDescription": "Enter Email",
+            "locatorHint": "#input-email",
+            "value": "privacy.miss@example.com"
+          },
+          {
+            "id": "fill-telephone",
+            "action": "fill",
+            "targetDescription": "Enter Telephone",
+            "locatorHint": "#input-telephone",
+            "value": "9989876789"
+          },
+          {
+            "id": "fill-password",
+            "action": "fill",
+            "targetDescription": "Enter Password",
+            "locatorHint": "#input-password",
+            "value": "Test@123"
+          },
+          {
+            "id": "fill-confirm",
+            "action": "fill",
+            "targetDescription": "Enter Confirm Password",
+            "locatorHint": "#input-confirm",
+            "value": "Test@123"
+          },
+          {
+            "id": "continue-pp",
+            "action": "tap",
+            "targetDescription": "Click Continue without checking Privacy Policy",
+            "locatorHint": "input[value='Continue']"
+          },
+          {
+            "id": "wait-alert-pp",
+            "action": "waitForVisible",
+            "targetDescription": "Wait for alert",
+            "locatorHint": ".alert-danger"
+          },
+          {
+            "id": "assert-pp-warning",
+            "action": "assertContainsText",
+            "targetDescription": "Assert privacy policy warning displayed",
+            "locatorHint": ".alert-danger",
+            "assertion": "Warning: You must agree to the Privacy Policy!"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "2af2fffd-8472-4c2f-ad12-e676e783737f",
+        "title": "Register with already registered email shows duplicate email warning",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [
+          "An account already exists for email already_reg@example.com with any valid password."
+        ],
+        "steps": [
+          {
+            "id": "open-home-dupe",
+            "action": "openUrl",
+            "targetDescription": "Open homepage",
+            "value": "https://ecommerce-playground.lambdatest.io/"
+          },
+          {
+            "id": "myacct-dupe",
+            "action": "tap",
+            "targetDescription": "Open My Account menu",
+            "locatorHint": "a[title='My account']"
+          },
+          {
+            "id": "reg-dupe",
+            "action": "tap",
+            "targetDescription": "Go to Register page",
+            "locatorHint": "a[href*='route=account/register']"
+          },
+          {
+            "id": "fill-fn-dupe",
+            "action": "fill",
+            "targetDescription": "Enter First Name",
+            "locatorHint": "#input-firstname",
+            "value": "John"
+          },
+          {
+            "id": "fill-ln-dupe",
+            "action": "fill",
+            "targetDescription": "Enter Last Name",
+            "locatorHint": "#input-lastname",
+            "value": "Doe"
+          },
+          {
+            "id": "fill-email-dupe",
+            "action": "fill",
+            "targetDescription": "Enter existing Email",
+            "locatorHint": "#input-email",
+            "value": "already_reg@example.com"
+          },
+          {
+            "id": "fill-tel-dupe",
+            "action": "fill",
+            "targetDescription": "Enter Telephone",
+            "locatorHint": "#input-telephone",
+            "value": "9989876789"
+          },
+          {
+            "id": "fill-pass-dupe",
+            "action": "fill",
+            "targetDescription": "Enter Password",
+            "locatorHint": "#input-password",
+            "value": "Test@123"
+          },
+          {
+            "id": "fill-conf-dupe",
+            "action": "fill",
+            "targetDescription": "Enter Confirm Password",
+            "locatorHint": "#input-confirm",
+            "value": "Test@123"
+          },
+          {
+            "id": "agree-dupe",
+            "action": "check",
+            "targetDescription": "Check Privacy Policy",
+            "locatorHint": "input[name='agree']"
+          },
+          {
+            "id": "submit-dupe",
+            "action": "tap",
+            "targetDescription": "Click Continue",
+            "locatorHint": "input[value='Continue']"
+          },
+          {
+            "id": "wait-alert-dupe",
+            "action": "waitForVisible",
+            "targetDescription": "Wait for duplicate email warning",
+            "locatorHint": ".alert-danger"
+          },
+          {
+            "id": "assert-dupe",
+            "action": "assertContainsText",
+            "targetDescription": "Assert duplicate email warning",
+            "locatorHint": ".alert-danger",
+            "assertion": "Warning: E-Mail Address is already registered!"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "41cf330a-e184-48a0-854a-eccc015e8624",
+        "title": "Register with invalid email format shows email validation error",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "open-home-bademail",
+            "action": "openUrl",
+            "targetDescription": "Open homepage",
+            "value": "https://ecommerce-playground.lambdatest.io/"
+          },
+          {
+            "id": "myacct-bademail",
+            "action": "tap",
+            "targetDescription": "Open My Account menu",
+            "locatorHint": "a[title='My account']"
+          },
+          {
+            "id": "reg-bademail",
+            "action": "tap",
+            "targetDescription": "Go to Register page",
+            "locatorHint": "a[href*='route=account/register']"
+          },
+          {
+            "id": "fill-fn-be",
+            "action": "fill",
+            "targetDescription": "Enter First Name",
+            "locatorHint": "#input-firstname",
+            "value": "John"
+          },
+          {
+            "id": "fill-ln-be",
+            "action": "fill",
+            "targetDescription": "Enter Last Name",
+            "locatorHint": "#input-lastname",
+            "value": "Doe"
+          },
+          {
+            "id": "fill-email-be",
+            "action": "fill",
+            "targetDescription": "Enter invalid Email",
+            "locatorHint": "#input-email",
+            "value": "invalid-email"
+          },
+          {
+            "id": "fill-tel-be",
+            "action": "fill",
+            "targetDescription": "Enter Telephone",
+            "locatorHint": "#input-telephone",
+            "value": "9989876789"
+          },
+          {
+            "id": "fill-pass-be",
+            "action": "fill",
+            "targetDescription": "Enter Password",
+            "locatorHint": "#input-password",
+            "value": "Test@123"
+          },
+          {
+            "id": "fill-conf-be",
+            "action": "fill",
+            "targetDescription": "Enter Confirm Password",
+            "locatorHint": "#input-confirm",
+            "value": "Test@123"
+          },
+          {
+            "id": "agree-be",
+            "action": "check",
+            "targetDescription": "Check Privacy Policy",
+            "locatorHint": "input[name='agree']"
+          },
+          {
+            "id": "submit-be",
+            "action": "tap",
+            "targetDescription": "Click Continue",
+            "locatorHint": "input[value='Continue']"
+          },
+          {
+            "id": "assert-email-error-be",
+            "action": "assertContainsText",
+            "targetDescription": "Assert email format error",
+            "locatorHint": "div.text-danger",
+            "assertion": "E-Mail Address does not appear to be valid!"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "6950a85d-e482-4d2f-90b7-4de960e4e072",
+        "title": "Register with password and confirm mismatch shows mismatch error",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "open-home-mismatch",
+            "action": "openUrl",
+            "targetDescription": "Open homepage",
+            "value": "https://ecommerce-playground.lambdatest.io/"
+          },
+          {
+            "id": "myacct-mismatch",
+            "action": "tap",
+            "targetDescription": "Open My Account menu",
+            "locatorHint": "a[title='My account']"
+          },
+          {
+            "id": "reg-mismatch",
+            "action": "tap",
+            "targetDescription": "Go to Register page",
+            "locatorHint": "a[href*='route=account/register']"
+          },
+          {
+            "id": "fill-fn-mm",
+            "action": "fill",
+            "targetDescription": "Enter First Name",
+            "locatorHint": "#input-firstname",
+            "value": "John"
+          },
+          {
+            "id": "fill-ln-mm",
+            "action": "fill",
+            "targetDescription": "Enter Last Name",
+            "locatorHint": "#input-lastname",
+            "value": "Doe"
+          },
+          {
+            "id": "fill-email-mm",
+            "action": "fill",
+            "targetDescription": "Enter Email",
+            "locatorHint": "#input-email",
+            "value": "pw.mismatch@example.com"
+          },
+          {
+            "id": "fill-tel-mm",
+            "action": "fill",
+            "targetDescription": "Enter Telephone",
+            "locatorHint": "#input-telephone",
+            "value": "9989876789"
+          },
+          {
+            "id": "fill-pass-mm",
+            "action": "fill",
+            "targetDescription": "Enter Password",
+            "locatorHint": "#input-password",
+            "value": "Test@123"
+          },
+          {
+            "id": "fill-conf-mm",
+            "action": "fill",
+            "targetDescription": "Enter non-matching Confirm Password",
+            "locatorHint": "#input-confirm",
+            "value": "Mismatch@123"
+          },
+          {
+            "id": "agree-mm",
+            "action": "check",
+            "targetDescription": "Check Privacy Policy",
+            "locatorHint": "input[name='agree']"
+          },
+          {
+            "id": "submit-mm",
+            "action": "tap",
+            "targetDescription": "Click Continue",
+            "locatorHint": "input[value='Continue']"
+          },
+          {
+            "id": "assert-mm",
+            "action": "assertContainsText",
+            "targetDescription": "Assert password confirm mismatch error",
+            "locatorHint": "div.text-danger",
+            "assertion": "Password confirmation does not match password!"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "5dd30ac2-ee15-4cd0-8a49-47aa02284d9c",
+        "title": "Register with too short password shows length error",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "open-home-shortpw",
+            "action": "openUrl",
+            "targetDescription": "Open homepage",
+            "value": "https://ecommerce-playground.lambdatest.io/"
+          },
+          {
+            "id": "myacct-shortpw",
+            "action": "tap",
+            "targetDescription": "Open My Account menu",
+            "locatorHint": "a[title='My account']"
+          },
+          {
+            "id": "reg-shortpw",
+            "action": "tap",
+            "targetDescription": "Go to Register page",
+            "locatorHint": "a[href*='route=account/register']"
+          },
+          {
+            "id": "fill-fn-sp",
+            "action": "fill",
+            "targetDescription": "Enter First Name",
+            "locatorHint": "#input-firstname",
+            "value": "John"
+          },
+          {
+            "id": "fill-ln-sp",
+            "action": "fill",
+            "targetDescription": "Enter Last Name",
+            "locatorHint": "#input-lastname",
+            "value": "Doe"
+          },
+          {
+            "id": "fill-email-sp",
+            "action": "fill",
+            "targetDescription": "Enter Email",
+            "locatorHint": "#input-email",
+            "value": "shortpw@example.com"
+          },
+          {
+            "id": "fill-tel-sp",
+            "action": "fill",
+            "targetDescription": "Enter Telephone",
+            "locatorHint": "#input-telephone",
+            "value": "9989876789"
+          },
+          {
+            "id": "fill-pass-sp",
+            "action": "fill",
+            "targetDescription": "Enter short Password",
+            "locatorHint": "#input-password",
+            "value": "abc"
+          },
+          {
+            "id": "fill-conf-sp",
+            "action": "fill",
+            "targetDescription": "Enter matching short Confirm Password",
+            "locatorHint": "#input-confirm",
+            "value": "abc"
+          },
+          {
+            "id": "agree-sp",
+            "action": "check",
+            "targetDescription": "Check Privacy Policy",
+            "locatorHint": "input[name='agree']"
+          },
+          {
+            "id": "submit-sp",
+            "action": "tap",
+            "targetDescription": "Click Continue",
+            "locatorHint": "input[value='Continue']"
+          },
+          {
+            "id": "assert-pwlen",
+            "action": "assertContainsText",
+            "targetDescription": "Assert password length error",
+            "locatorHint": "div.text-danger",
+            "assertion": "Password must be between 4 and 20 characters!"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "755ed8fb-8562-4bfe-add1-0e5b1f328cd2",
+        "title": "Register with First Name and Last Name exceeding max length shows respective errors",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "open-home-namelen",
+            "action": "openUrl",
+            "targetDescription": "Open homepage",
+            "value": "https://ecommerce-playground.lambdatest.io/"
+          },
+          {
+            "id": "myacct-namelen",
+            "action": "tap",
+            "targetDescription": "Open My Account menu",
+            "locatorHint": "a[title='My account']"
+          },
+          {
+            "id": "reg-namelen",
+            "action": "tap",
+            "targetDescription": "Go to Register page",
+            "locatorHint": "a[href*='route=account/register']"
+          },
+          {
+            "id": "fill-fn-long",
+            "action": "fill",
+            "targetDescription": "Enter overly long First Name",
+            "locatorHint": "#input-firstname",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          },
+          {
+            "id": "fill-ln-long",
+            "action": "fill",
+            "targetDescription": "Enter overly long Last Name",
+            "locatorHint": "#input-lastname",
+            "value": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+          },
+          {
+            "id": "fill-email-nl",
+            "action": "fill",
+            "targetDescription": "Enter Email",
+            "locatorHint": "#input-email",
+            "value": "longname@example.com"
+          },
+          {
+            "id": "fill-tel-nl",
+            "action": "fill",
+            "targetDescription": "Enter Telephone",
+            "locatorHint": "#input-telephone",
+            "value": "9989876789"
+          },
+          {
+            "id": "fill-pass-nl",
+            "action": "fill",
+            "targetDescription": "Enter Password",
+            "locatorHint": "#input-password",
+            "value": "Test@123"
+          },
+          {
+            "id": "fill-conf-nl",
+            "action": "fill",
+            "targetDescription": "Enter Confirm Password",
+            "locatorHint": "#input-confirm",
+            "value": "Test@123"
+          },
+          {
+            "id": "agree-nl",
+            "action": "check",
+            "targetDescription": "Check Privacy Policy",
+            "locatorHint": "input[name='agree']"
+          },
+          {
+            "id": "submit-nl",
+            "action": "tap",
+            "targetDescription": "Click Continue",
+            "locatorHint": "input[value='Continue']"
+          },
+          {
+            "id": "assert-fn-len",
+            "action": "assertContainsText",
+            "targetDescription": "Assert First Name length error",
+            "locatorHint": "div.text-danger",
+            "assertion": "First Name must be between 1 and 32 characters!"
+          },
+          {
+            "id": "assert-ln-len",
+            "action": "assertContainsText",
+            "targetDescription": "Assert Last Name length error",
+            "locatorHint": "div.text-danger",
+            "assertion": "Last Name must be between 1 and 32 characters!"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "9d72624d-3775-4850-b3ed-25066765956a",
+        "title": "Register with telephone too short shows telephone length error",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "open-home-shorttel",
+            "action": "openUrl",
+            "targetDescription": "Open homepage",
+            "value": "https://ecommerce-playground.lambdatest.io/"
+          },
+          {
+            "id": "myacct-shorttel",
+            "action": "tap",
+            "targetDescription": "Open My Account menu",
+            "locatorHint": "a[title='My account']"
+          },
+          {
+            "id": "reg-shorttel",
+            "action": "tap",
+            "targetDescription": "Go to Register page",
+            "locatorHint": "a[href*='route=account/register']"
+          },
+          {
+            "id": "fill-fn-st",
+            "action": "fill",
+            "targetDescription": "Enter First Name",
+            "locatorHint": "#input-firstname",
+            "value": "John"
+          },
+          {
+            "id": "fill-ln-st",
+            "action": "fill",
+            "targetDescription": "Enter Last Name",
+            "locatorHint": "#input-lastname",
+            "value": "Doe"
+          },
+          {
+            "id": "fill-email-st",
+            "action": "fill",
+            "targetDescription": "Enter Email",
+            "locatorHint": "#input-email",
+            "value": "shorttel@example.com"
+          },
+          {
+            "id": "fill-tel-st",
+            "action": "fill",
+            "targetDescription": "Enter too short Telephone",
+            "locatorHint": "#input-telephone",
+            "value": "12"
+          },
+          {
+            "id": "fill-pass-st",
+            "action": "fill",
+            "targetDescription": "Enter Password",
+            "locatorHint": "#input-password",
+            "value": "Test@123"
+          },
+          {
+            "id": "fill-conf-st",
+            "action": "fill",
+            "targetDescription": "Enter Confirm Password",
+            "locatorHint": "#input-confirm",
+            "value": "Test@123"
+          },
+          {
+            "id": "agree-st",
+            "action": "check",
+            "targetDescription": "Check Privacy Policy",
+            "locatorHint": "input[name='agree']"
+          },
+          {
+            "id": "submit-st",
+            "action": "tap",
+            "targetDescription": "Click Continue",
+            "locatorHint": "input[value='Continue']"
+          },
+          {
+            "id": "assert-tel-len",
+            "action": "assertContainsText",
+            "targetDescription": "Assert telephone length error",
+            "locatorHint": "div.text-danger",
+            "assertion": "Telephone must be between 3 and 32 characters!"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "30e6e216-d6d2-4f24-92c3-fbf4e1cc96b0",
+        "title": "Register with telephone empty (others valid) shows telephone required/length error",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "open-home-telblank",
+            "action": "openUrl",
+            "targetDescription": "Open homepage",
+            "value": "https://ecommerce-playground.lambdatest.io/"
+          },
+          {
+            "id": "myacct-telblank",
+            "action": "tap",
+            "targetDescription": "Open My Account menu",
+            "locatorHint": "a[title='My account']"
+          },
+          {
+            "id": "reg-telblank",
+            "action": "tap",
+            "targetDescription": "Go to Register page",
+            "locatorHint": "a[href*='route=account/register']"
+          },
+          {
+            "id": "fill-fn-tb",
+            "action": "fill",
+            "targetDescription": "Enter First Name",
+            "locatorHint": "#input-firstname",
+            "value": "John"
+          },
+          {
+            "id": "fill-ln-tb",
+            "action": "fill",
+            "targetDescription": "Enter Last Name",
+            "locatorHint": "#input-lastname",
+            "value": "Doe"
+          },
+          {
+            "id": "fill-email-tb",
+            "action": "fill",
+            "targetDescription": "Enter Email",
+            "locatorHint": "#input-email",
+            "value": "telblank@example.com"
+          },
+          {
+            "id": "clear-tel-tb",
+            "action": "fill",
+            "targetDescription": "Leave Telephone empty",
+            "locatorHint": "#input-telephone"
+          },
+          {
+            "id": "fill-pass-tb",
+            "action": "fill",
+            "targetDescription": "Enter Password",
+            "locatorHint": "#input-password",
+            "value": "Test@123"
+          },
+          {
+            "id": "fill-conf-tb",
+            "action": "fill",
+            "targetDescription": "Enter Confirm Password",
+            "locatorHint": "#input-confirm",
+            "value": "Test@123"
+          },
+          {
+            "id": "agree-tb",
+            "action": "check",
+            "targetDescription": "Check Privacy Policy",
+            "locatorHint": "input[name='agree']"
+          },
+          {
+            "id": "submit-tb",
+            "action": "tap",
+            "targetDescription": "Click Continue",
+            "locatorHint": "input[value='Continue']"
+          },
+          {
+            "id": "assert-tel-empty",
+            "action": "assertContainsText",
+            "targetDescription": "Assert telephone required/length error",
+            "locatorHint": "div.text-danger",
+            "assertion": "Telephone must be between 3 and 32 characters!"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "9a5f8713-1bd5-489e-a03d-371cc2fc6e07",
+        "title": "Register with email longer than 96 characters shows email length error",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "open-home-emaillen",
+            "action": "openUrl",
+            "targetDescription": "Open homepage",
+            "value": "https://ecommerce-playground.lambdatest.io/"
+          },
+          {
+            "id": "myacct-emaillen",
+            "action": "tap",
+            "targetDescription": "Open My Account menu",
+            "locatorHint": "a[title='My account']"
+          },
+          {
+            "id": "reg-emaillen",
+            "action": "tap",
+            "targetDescription": "Go to Register page",
+            "locatorHint": "a[href*='route=account/register']"
+          },
+          {
+            "id": "fill-fn-el",
+            "action": "fill",
+            "targetDescription": "Enter First Name",
+            "locatorHint": "#input-firstname",
+            "value": "John"
+          },
+          {
+            "id": "fill-ln-el",
+            "action": "fill",
+            "targetDescription": "Enter Last Name",
+            "locatorHint": "#input-lastname",
+            "value": "Doe"
+          },
+          {
+            "id": "fill-email-el",
+            "action": "fill",
+            "targetDescription": "Enter overly long Email (>96 chars)",
+            "locatorHint": "#input-email",
+            "value": "verylonglocalpart_exceeding_ninety_six_characters_abcdefghij1234567890@example-domain-very-long-123456789.com"
+          },
+          {
+            "id": "fill-tel-el",
+            "action": "fill",
+            "targetDescription": "Enter Telephone",
+            "locatorHint": "#input-telephone",
+            "value": "9989876789"
+          },
+          {
+            "id": "fill-pass-el",
+            "action": "fill",
+            "targetDescription": "Enter Password",
+            "locatorHint": "#input-password",
+            "value": "Test@123"
+          },
+          {
+            "id": "fill-conf-el",
+            "action": "fill",
+            "targetDescription": "Enter Confirm Password",
+            "locatorHint": "#input-confirm",
+            "value": "Test@123"
+          },
+          {
+            "id": "agree-el",
+            "action": "check",
+            "targetDescription": "Check Privacy Policy",
+            "locatorHint": "input[name='agree']"
+          },
+          {
+            "id": "submit-el",
+            "action": "tap",
+            "targetDescription": "Click Continue",
+            "locatorHint": "input[value='Continue']"
+          },
+          {
+            "id": "assert-email-len",
+            "action": "assertContainsText",
+            "targetDescription": "Assert email length error",
+            "locatorHint": "div.text-danger",
+            "assertion": "E-Mail Address must be between 0 and 96 characters!"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "0ef8aa7c-2ad7-451a-bf65-1ce492f33dab",
+        "title": "Login with incorrect password shows invalid credentials warning",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [
+          "Valid account exists: email valid_user@example.com, password Test@123"
+        ],
+        "steps": [
+          {
+            "id": "open-home-badpw",
+            "action": "openUrl",
+            "targetDescription": "Open homepage",
+            "value": "https://ecommerce-playground.lambdatest.io/"
+          },
+          {
+            "id": "myacct-badpw",
+            "action": "tap",
+            "targetDescription": "Open My Account menu",
+            "locatorHint": "a[title='My account']"
+          },
+          {
+            "id": "login-badpw",
+            "action": "tap",
+            "targetDescription": "Go to Login page",
+            "locatorHint": "a[href*='route=account/login']"
+          },
+          {
+            "id": "fill-email-badpw",
+            "action": "fill",
+            "targetDescription": "Enter valid email",
+            "locatorHint": "#input-email",
+            "value": "valid_user@example.com"
+          },
+          {
+            "id": "fill-pass-badpw",
+            "action": "fill",
+            "targetDescription": "Enter incorrect password",
+            "locatorHint": "#input-password",
+            "value": "WrongPass123!"
+          },
+          {
+            "id": "submit-badpw",
+            "action": "tap",
+            "targetDescription": "Click Login",
+            "locatorHint": "input[value='Login']"
+          },
+          {
+            "id": "wait-alert-badpw",
+            "action": "waitForVisible",
+            "targetDescription": "Wait for credentials warning",
+            "locatorHint": ".alert-danger"
+          },
+          {
+            "id": "assert-invalid-cred",
+            "action": "assertContainsText",
+            "targetDescription": "Assert invalid credentials warning",
+            "locatorHint": ".alert-danger",
+            "assertion": "Warning: No match for E-Mail Address and/or Password."
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "703a8a84-c012-455d-946b-b29334003d89",
+        "title": "Login with unregistered email shows invalid credentials warning",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "open-home-unreg",
+            "action": "openUrl",
+            "targetDescription": "Open homepage",
+            "value": "https://ecommerce-playground.lambdatest.io/"
+          },
+          {
+            "id": "myacct-unreg",
+            "action": "tap",
+            "targetDescription": "Open My Account menu",
+            "locatorHint": "a[title='My account']"
+          },
+          {
+            "id": "login-unreg",
+            "action": "tap",
+            "targetDescription": "Go to Login page",
+            "locatorHint": "a[href*='route=account/login']"
+          },
+          {
+            "id": "fill-email-unreg",
+            "action": "fill",
+            "targetDescription": "Enter unregistered email",
+            "locatorHint": "#input-email",
+            "value": "notregistered_12345@example.com"
+          },
+          {
+            "id": "fill-pass-unreg",
+            "action": "fill",
+            "targetDescription": "Enter any password",
+            "locatorHint": "#input-password",
+            "value": "SomePass123!"
+          },
+          {
+            "id": "submit-unreg",
+            "action": "tap",
+            "targetDescription": "Click Login",
+            "locatorHint": "input[value='Login']"
+          },
+          {
+            "id": "wait-alert-unreg",
+            "action": "waitForVisible",
+            "targetDescription": "Wait for credentials warning",
+            "locatorHint": ".alert-danger"
+          },
+          {
+            "id": "assert-unreg-warn",
+            "action": "assertContainsText",
+            "targetDescription": "Assert invalid credentials warning",
+            "locatorHint": ".alert-danger",
+            "assertion": "Warning: No match for E-Mail Address and/or Password."
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "a86b6cd9-59fc-4bec-9f96-8320f7d8abab",
+        "title": "Login with empty email and password shows invalid credentials warning",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "open-home-emptylogin",
+            "action": "openUrl",
+            "targetDescription": "Open homepage",
+            "value": "https://ecommerce-playground.lambdatest.io/"
+          },
+          {
+            "id": "myacct-emptylogin",
+            "action": "tap",
+            "targetDescription": "Open My Account menu",
+            "locatorHint": "a[title='My account']"
+          },
+          {
+            "id": "login-emptylogin",
+            "action": "tap",
+            "targetDescription": "Go to Login page",
+            "locatorHint": "a[href*='route=account/login']"
+          },
+          {
+            "id": "clear-email-el",
+            "action": "fill",
+            "targetDescription": "Clear Email field",
+            "locatorHint": "#input-email"
+          },
+          {
+            "id": "clear-pass-el",
+            "action": "fill",
+            "targetDescription": "Clear Password field",
+            "locatorHint": "#input-password"
+          },
+          {
+            "id": "submit-emptylogin",
+            "action": "tap",
+            "targetDescription": "Click Login with empty fields",
+            "locatorHint": "input[value='Login']"
+          },
+          {
+            "id": "wait-alert-emptylogin",
+            "action": "waitForVisible",
+            "targetDescription": "Wait for credentials warning",
+            "locatorHint": ".alert-danger"
+          },
+          {
+            "id": "assert-emptylogin-warn",
+            "action": "assertContainsText",
+            "targetDescription": "Assert invalid credentials warning",
+            "locatorHint": ".alert-danger",
+            "assertion": "Warning: No match for E-Mail Address and/or Password."
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "5e5fb3c9-e388-48ee-95f7-c9961263a33d",
+        "title": "Directly accessing My Account page when not logged in redirects to Login",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [
+          "User is logged out / no active session."
+        ],
+        "steps": [
+          {
+            "id": "open-account-direct",
+            "action": "openUrl",
+            "targetDescription": "Open My Account page directly",
+            "value": "https://ecommerce-playground.lambdatest.io/index.php?route=account/account"
+          },
+          {
+            "id": "wait-login-heading",
+            "action": "waitForVisible",
+            "targetDescription": "Wait for login page content",
+            "locatorHint": "#content"
+          },
+          {
+            "id": "assert-login-page",
+            "action": "assertContainsText",
+            "targetDescription": "Assert Returning Customer section present",
+            "locatorHint": "h2",
+            "assertion": "Returning Customer"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "f276e316-2a57-4852-afcd-6741d610eccd",
+        "title": "Directly accessing Order History when not logged in redirects to Login",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [
+          "User is logged out / no active session."
+        ],
+        "steps": [
+          {
+            "id": "open-order-direct",
+            "action": "openUrl",
+            "targetDescription": "Open Order History page directly",
+            "value": "https://ecommerce-playground.lambdatest.io/index.php?route=account/order"
+          },
+          {
+            "id": "wait-login-heading-order",
+            "action": "waitForVisible",
+            "targetDescription": "Wait for login page content",
+            "locatorHint": "#content"
+          },
+          {
+            "id": "assert-login-page-order",
+            "action": "assertContainsText",
+            "targetDescription": "Assert Returning Customer section present",
+            "locatorHint": "h2",
+            "assertion": "Returning Customer"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "1768df01-3445-48ea-9861-d61f1ed6655e",
+        "title": "Login attempt with SQL injection-like input shows invalid credentials warning",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "open-home-sqli",
+            "action": "openUrl",
+            "targetDescription": "Open homepage",
+            "value": "https://ecommerce-playground.lambdatest.io/"
+          },
+          {
+            "id": "myacct-sqli",
+            "action": "tap",
+            "targetDescription": "Open My Account menu",
+            "locatorHint": "a[title='My account']"
+          },
+          {
+            "id": "login-sqli",
+            "action": "tap",
+            "targetDescription": "Go to Login page",
+            "locatorHint": "a[href*='route=account/login']"
+          },
+          {
+            "id": "fill-email-sqli",
+            "action": "fill",
+            "targetDescription": "Enter SQLi-like email",
+            "locatorHint": "#input-email",
+            "value": "test' OR '1'='1@example.com"
+          },
+          {
+            "id": "fill-pass-sqli",
+            "action": "fill",
+            "targetDescription": "Enter SQLi-like password",
+            "locatorHint": "#input-password",
+            "value": "' OR '1'='1"
+          },
+          {
+            "id": "submit-sqli",
+            "action": "tap",
+            "targetDescription": "Click Login",
+            "locatorHint": "input[value='Login']"
+          },
+          {
+            "id": "wait-alert-sqli",
+            "action": "waitForVisible",
+            "targetDescription": "Wait for credentials warning",
+            "locatorHint": ".alert-danger"
+          },
+          {
+            "id": "assert-sqli-warn",
+            "action": "assertContainsText",
+            "targetDescription": "Assert invalid credentials warning",
+            "locatorHint": ".alert-danger",
+            "assertion": "Warning: No match for E-Mail Address and/or Password."
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "0d8e33d1-e1b8-41fa-93d6-be09f344b49c",
+        "title": "Register with confirm password empty shows mismatch error",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "open-home-confempty",
+            "action": "openUrl",
+            "targetDescription": "Open homepage",
+            "value": "https://ecommerce-playground.lambdatest.io/"
+          },
+          {
+            "id": "myacct-confempty",
+            "action": "tap",
+            "targetDescription": "Open My Account menu",
+            "locatorHint": "a[title='My account']"
+          },
+          {
+            "id": "reg-confempty",
+            "action": "tap",
+            "targetDescription": "Go to Register page",
+            "locatorHint": "a[href*='route=account/register']"
+          },
+          {
+            "id": "fill-fn-ce",
+            "action": "fill",
+            "targetDescription": "Enter First Name",
+            "locatorHint": "#input-firstname",
+            "value": "John"
+          },
+          {
+            "id": "fill-ln-ce",
+            "action": "fill",
+            "targetDescription": "Enter Last Name",
+            "locatorHint": "#input-lastname",
+            "value": "Doe"
+          },
+          {
+            "id": "fill-email-ce",
+            "action": "fill",
+            "targetDescription": "Enter Email",
+            "locatorHint": "#input-email",
+            "value": "confirm.empty@example.com"
+          },
+          {
+            "id": "fill-tel-ce",
+            "action": "fill",
+            "targetDescription": "Enter Telephone",
+            "locatorHint": "#input-telephone",
+            "value": "9989876789"
+          },
+          {
+            "id": "fill-pass-ce",
+            "action": "fill",
+            "targetDescription": "Enter Password",
+            "locatorHint": "#input-password",
+            "value": "Test@123"
+          },
+          {
+            "id": "clear-conf-ce",
+            "action": "fill",
+            "targetDescription": "Leave Confirm Password empty",
+            "locatorHint": "#input-confirm"
+          },
+          {
+            "id": "agree-ce",
+            "action": "check",
+            "targetDescription": "Check Privacy Policy",
+            "locatorHint": "input[name='agree']"
+          },
+          {
+            "id": "submit-ce",
+            "action": "tap",
+            "targetDescription": "Click Continue",
+            "locatorHint": "input[value='Continue']"
+          },
+          {
+            "id": "assert-mm-ce",
+            "action": "assertContainsText",
+            "targetDescription": "Assert password confirm mismatch error",
+            "locatorHint": "div.text-danger",
+            "assertion": "Password confirmation does not match password!"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      }
+    ]
+  }
+}

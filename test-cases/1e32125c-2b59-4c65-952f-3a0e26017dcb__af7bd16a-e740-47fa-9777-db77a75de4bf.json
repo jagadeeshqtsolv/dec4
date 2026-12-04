@@ -1,0 +1,93 @@
+{
+  "id": "af7bd16a-e740-47fa-9777-db77a75de4bf",
+  "testPlanId": "1e32125c-2b59-4c65-952f-3a0e26017dcb",
+  "requirementId": "c29bbe56-00c9-4768-90fe-e69ac62e7b68",
+  "suiteName": "Authentication - Registration & Login - Negative",
+  "case": {
+    "id": "af7bd16a-e740-47fa-9777-db77a75de4bf",
+    "title": "Register with all fields empty and Privacy Policy unchecked shows field errors and privacy warning",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "open-home",
+        "action": "openUrl",
+        "targetDescription": "Open homepage",
+        "value": "https://ecommerce-playground.lambdatest.io/"
+      },
+      {
+        "id": "open-my-account",
+        "action": "tap",
+        "targetDescription": "Open My Account menu",
+        "locatorHint": "a[title='My account']"
+      },
+      {
+        "id": "goto-register",
+        "action": "tap",
+        "targetDescription": "Go to Register page",
+        "locatorHint": "a[href*='route=account/register']"
+      },
+      {
+        "id": "submit-empty",
+        "action": "tap",
+        "targetDescription": "Click Continue with all fields empty",
+        "locatorHint": "input[value='Continue']"
+      },
+      {
+        "id": "wait-alert",
+        "action": "waitForVisible",
+        "targetDescription": "Wait for alert",
+        "locatorHint": ".alert-danger"
+      },
+      {
+        "id": "assert-privacy-warning",
+        "action": "assertContainsText",
+        "targetDescription": "Assert privacy policy warning",
+        "locatorHint": ".alert-danger",
+        "assertion": "Warning: You must agree to the Privacy Policy!"
+      },
+      {
+        "id": "assert-fn-error",
+        "action": "assertContainsText",
+        "targetDescription": "Assert First Name required/length error",
+        "locatorHint": "div.text-danger",
+        "assertion": "First Name must be between 1 and 32 characters!"
+      },
+      {
+        "id": "assert-ln-error",
+        "action": "assertContainsText",
+        "targetDescription": "Assert Last Name required/length error",
+        "locatorHint": "div.text-danger",
+        "assertion": "Last Name must be between 1 and 32 characters!"
+      },
+      {
+        "id": "assert-email-error",
+        "action": "assertContainsText",
+        "targetDescription": "Assert Email required/format error",
+        "locatorHint": "div.text-danger",
+        "assertion": "E-Mail Address does not appear to be valid!"
+      },
+      {
+        "id": "assert-telephone-error",
+        "action": "assertContainsText",
+        "targetDescription": "Assert Telephone required/length error",
+        "locatorHint": "div.text-danger",
+        "assertion": "Telephone must be between 3 and 32 characters!"
+      },
+      {
+        "id": "assert-password-error",
+        "action": "assertContainsText",
+        "targetDescription": "Assert Password required/length error",
+        "locatorHint": "div.text-danger",
+        "assertion": "Password must be between 4 and 20 characters!"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}
