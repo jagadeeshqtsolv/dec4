@@ -1,1 +1,12 @@
-{}
+{
+  "registerNewAccountVerifyAccountDashboardLogoutThenLoginWithSameCredentials": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "eMail": "johndoe_test123123sfsf123@example.com",
+    "telephone": "9989876789",
+    "password": "Test@123",
+    "passwordConfirm": "Test@123",
+    "loginEmail": "johndoe_test123123sfsf123@example.com",
+    "loginPassword": "Test@123"
+  }
+}
